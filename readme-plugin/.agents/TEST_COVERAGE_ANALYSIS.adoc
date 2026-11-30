@@ -30,3 +30,7 @@ en root, où `chmod` n'empêche pas l'écriture ; le scénario est skippé au li
 produire un faux rouge. Aucun autre test modifié. Preuve = CI `43503179967`
 verte (56 tests, 1 skipped, 0 failed).
 
+
+== Session 017 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
