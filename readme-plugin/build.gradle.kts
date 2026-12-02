@@ -1,4 +1,3 @@
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 
 buildscript {
     repositories {
@@ -73,11 +72,6 @@ tasks.withType<Test> {
         ws.versions.readme.plugin
             .get(),
     )
-    testLogging {
-        events("passed", "skipped", "failed")
-        showStandardStreams = true
-        exceptionFormat = FULL
-    }
 }
 
 // ── Unit tests — exclude Cucumber scenarios and functional tests ──────────────
@@ -138,11 +132,6 @@ val functionalTestTask =
         testClassesDirs = functionalTest.output.classesDirs
         classpath = configurations[functionalTest.runtimeClasspathConfigurationName] + functionalTest.output
         useJUnitPlatform()
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-            exceptionFormat = FULL
-        }
     }
 
 // ── Cucumber source set config ────────────────────────────────────────────────
@@ -180,11 +169,6 @@ val cucumberTest =
             excludeEngines("junit-jupiter")
         }
         systemProperty("cucumber.junit-platform.naming-strategy", "long")
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-            exceptionFormat = FULL
-        }
         outputs.upToDateWhen { false }
         dependsOn(functionalTest.classesTaskName)
         dependsOn(tasks.classes)
