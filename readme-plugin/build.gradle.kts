@@ -34,11 +34,6 @@ publishingConventions {
         "Replaces diagram blocks with PNG images committed back to the repository via GitHub Actions and JGit."
 }
 
-repositories {
-    mavenCentral()
-    gradlePluginPortal()
-}
-
 dependencies {
     implementation(kotlin("stdlib-jdk8"))
     implementation(gradleApi())
