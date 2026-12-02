@@ -28,6 +28,10 @@ version =
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = "README helper Plugin"
+    pomDescription =
+        "Generates GitHub-compatible README.adoc files from README_truth.adoc source files. " +
+        "Replaces diagram blocks with PNG images committed back to the repository via GitHub Actions and JGit."
 }
 
 repositories {
@@ -223,19 +227,6 @@ gradlePlugin {
                     "diagram",
                 ),
             )
-        }
-    }
-}
-
-publishing {
-    publications {
-        withType<MavenPublication> {
-            if (name == "pluginMaven") {
-                pom {
-                    name.set(gradlePlugin.plugins.getByName("readme").displayName)
-                    description.set(gradlePlugin.plugins.getByName("readme").description)
-                }
-            }
         }
     }
 }
