@@ -70,3 +70,5 @@ Canal de publication conditionnel (`-Pchannel`, défaut `jitpack`) sur
 `.agents/sessions/016-gbl-014-5-channel-rollout.adoc`.
 
 [2026-11-30] Session 017 — canal dual + readme 0.0.2. Migration central (catalogue ws central) ; publication readme-plugin 0.0.2 (Central + Portal) ; defaut central ; conventions 0.0.20.
+
+[2026-12-01] Session 018 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `readme-gradle/readme-plugin/.agents/sessions/018-conventions-adoption.adoc`.
