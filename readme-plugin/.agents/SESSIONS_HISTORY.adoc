@@ -74,11 +74,11 @@ Canal de publication conditionnel (`-Pchannel`, défaut `jitpack`) sur
 [2026-12-01] Session 018 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `readme-gradle/readme-plugin/.agents/sessions/018-conventions-adoption.adoc`.
 
 
-text:::
+'''
 
 == Kotlin 2.5.0 alignment (2026-12-11)
 
 * Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
 
-text:::
+'''
