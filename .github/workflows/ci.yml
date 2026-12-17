@@ -1,21 +1,10 @@
 name: CI
 
 on:
-  # Triggered after README generation completes — ensures check runs on up-to-date README
-  workflow_run:
-    workflows:
-      - "Generate README from truth sources"
-    types:
-      - completed
-
-  # Also triggered directly on code pushes (non-README files) and pull_requests
-  push:
-    branches:
-      - '**'
-    paths-ignore:
-      - 'README_truth*.adoc'
-      - '**.md'
-  pull_request:
+  # CI governance (S-430): validation is MANUAL. README generation no longer
+  # chains a full check run; dispatch it when a code change deserves it.
+  #   gh workflow run ci.yml --repo cccp-education/readme-gradle
+  workflow_dispatch:
 
 jobs:
   check:
