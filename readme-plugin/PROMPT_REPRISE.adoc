@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Chiraq (readme-plugin) — Session 016
-:session: 017
+:session: 021
 :date: 2026-11-15
 :etat: ✅ GBL-014-5 / GBL-014-4 / GBL-013-10 livrés, CI verte ; suite = RM-12 sur demande pilote.
 
@@ -58,3 +58,8 @@ US-2→6 À FAIRE. Dette RM-1/5/6/8/9/10 À FAIRE (post RM-12-2).
 * Placeholder `<YOUR_GITHUB_PAT>` = sentinel officiel (à préserver).
 * Pattern post-SLD-8 : consommer `LlmBuildService` de codebase N1, ne pas
   dupliquer `LlmProviderChatModelAdapter`.
+
+== Clôture S-021 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+Rapport : `.agents/sessions/021-catalog-0.0.250.adoc`.

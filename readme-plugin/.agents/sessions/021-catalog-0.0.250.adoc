@@ -1,0 +1,13 @@
+= Session 021 — Re-pin catalogue 0.0.250
+:session: 021
+:borough: Chiraq — readme-gradle
+:date: 2026-12-18
+
+== Mission
+Adopter le catalogue/BOM `0.0.250` (vague stdlib issue #5).
+
+== Livré
+* `settings.gradle.kts` : `workspace-catalog 0.0.249 → 0.0.250`.
+
+== Preuves
+* `compileKotlin` VERT.
