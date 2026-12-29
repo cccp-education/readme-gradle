@@ -17,19 +17,19 @@ import java.io.File
  *
  * TODO: migrate to tools.jackson 3.x when stable release is available
  */
-data class ReadmePlantUmlConfig(
-    val source: SourceConfig = SourceConfig(),
-    val output: OutputConfig = OutputConfig(),
-    val git: GitConfig = GitConfig(),
+public data class ReadmePlantUmlConfig(
+    public val source: SourceConfig = SourceConfig(),
+    public val output: OutputConfig = OutputConfig(),
+    public val git: GitConfig = GitConfig(),
 ) {
-    companion object {
+    public companion object {
         private val MAPPER: ObjectMapper =
             ObjectMapper(YAMLFactory())
                 .registerKotlinModule()
 
-        const val CONFIG_FILE_NAME = "readme.yml"
+        public const val CONFIG_FILE_NAME: String = "readme.yml"
 
-        fun load(projectDir: File): ReadmePlantUmlConfig {
+        public fun load(projectDir: File): ReadmePlantUmlConfig {
             val configFile = File(projectDir, CONFIG_FILE_NAME)
 
             // File absent or empty — fall back to defaults silently
@@ -54,23 +54,23 @@ data class ReadmePlantUmlConfig(
     }
 }
 
-data class SourceConfig(
-    val dir: String = ".",
-    val defaultLang: String = "en",
+public data class SourceConfig(
+    public val dir: String = ".",
+    public val defaultLang: String = "en",
 )
 
-data class OutputConfig(
-    val imgDir: String = ".github/workflows/readmes/images",
+public data class OutputConfig(
+    public val imgDir: String = ".github/workflows/readmes/images",
 )
 
-data class GitConfig(
-    val userName: String = "github-actions[bot]",
-    val userEmail: String = "github-actions[bot]@users.noreply.github.com",
-    val commitMessage: String = "chore: generate readme [skip ci]",
-    val token: String = "",
-    val watchedBranches: List<String> = listOf("main", "master"),
+public data class GitConfig(
+    public val userName: String = "github-actions[bot]",
+    public val userEmail: String = "github-actions[bot]@users.noreply.github.com",
+    public val commitMessage: String = "chore: generate readme [skip ci]",
+    public val token: String = "",
+    public val watchedBranches: List<String> = listOf("main", "master"),
 ) {
-    fun resolvedToken(): String =
+    public fun resolvedToken(): String =
         token.takeIf { it.isNotBlank() && it != "<YOUR_GITHUB_PAT>" }
             ?: error(
                 "GitHub token is empty or still a placeholder in readme.yml.\n" +

@@ -5,18 +5,18 @@ package readme
  * Production: JGitRemoteValidator
  * Test: lambda driven by -Preadme.git.validator.mock system property
  */
-fun interface GitRemoteValidator {
-    fun validate(config: GitConfig): GitValidationResult
+public fun interface GitRemoteValidator {
+    public fun validate(config: GitConfig): GitValidationResult
 }
 
-sealed class GitValidationResult {
-    object Valid : GitValidationResult()
+public sealed class GitValidationResult {
+    public object Valid : GitValidationResult()
 
-    object TokenPlaceholder : GitValidationResult()
+    public object TokenPlaceholder : GitValidationResult()
 
-    object Unreachable : GitValidationResult()
+    public object Unreachable : GitValidationResult()
 
-    object RepositoryNotFound : GitValidationResult()
+    public object RepositoryNotFound : GitValidationResult()
 
-    object InsufficientPushRights : GitValidationResult()
+    public object InsufficientPushRights : GitValidationResult()
 }

@@ -29,13 +29,13 @@ import java.io.File
  *                REPOSITORY_NOT_FOUND, INSUFFICIENT_PUSH_RIGHTS
  */
 @UntrackedTask(because = "Scaffolding — always checked, never overwritten")
-abstract class ScaffoldTask : DefaultTask() {
+public abstract class ScaffoldTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val projectDir: DirectoryProperty
+    public abstract val projectDir: DirectoryProperty
 
     @TaskAction
-    fun scaffold() {
+    public fun scaffold() {
         val root = projectDir.get().asFile
         val config = ReadmePlantUmlConfig.load(root)
 
@@ -218,8 +218,8 @@ abstract class ScaffoldTask : DefaultTask() {
 
     // ── Templates ─────────────────────────────────────────────────────────────
 
-    companion object {
-        val CONFIG_TEMPLATE =
+    public companion object {
+        public val CONFIG_TEMPLATE: String =
             """
             # ─────────────────────────────────────────────────────────────────
             # readme.yml — Plugin configuration

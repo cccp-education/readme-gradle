@@ -1,6 +1,6 @@
 = INDEX — Chiraq (readme-plugin)
-_Derniere mise a jour_ : 2026-12-29 — Session 024 — **CNV-21-4 : settings plugin `build.workspace`** : conventions `0.0.57`, catalogue `0.0.268`, `workspaceConventions`, plugins conventions sans version ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins` VERTS ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/024-cnv-21-4-settings-plugin-rollout.adoc`._
-_Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 023 — CNV-21-2 rollout conventions `0.0.56` (pins `0.0.32 → 0.0.56`, défauts de test redondants supprimés, `systemProperty` D5 conservé) ; `compileKotlin` + `validatePlugins` VERTS ; commit `fe4906c`. Rapport `.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`._
+_Derniere mise a jour_ : 2026-12-29 — Session 025 — **CNV-21-4 : adoption convention `quality`** (explicit API strict, ABI, locking) : `id("education.cccp.build.quality")`, 9 fichiers main explicit-API (50 diagnostics), `api/readme-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` ; `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi`/`verify*` VERTS ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/025-cnv-21-4-quality-adoption.adoc`._
+_Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 024 — **CNV-21-4 : settings plugin `build.workspace`** : conventions `0.0.57`, catalogue `0.0.268`, `workspaceConventions`, plugins conventions sans version ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins` VERTS ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/024-cnv-21-4-settings-plugin-rollout.adoc`._
 
 _Derniere mise a jour_ : 2026-12-19 — Session 022 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/022-catalog-0.0.251.adoc`._
 
@@ -31,7 +31,7 @@ _Session terminee_ : 014 — GBL-013 vague 2 (CI sur l'image de runtime, run `43
 _Session terminee_ : 012 — US-ROLLOUT-6 adoption version catalog ws 0.0.31 (pin settings + version dérivée ws + id inline, garde 3/3, check 83 tests 0 FAIL, mavenLocal VERT) ✅
 
 _Dernière mise à jour_ : 2026-09-07 (Session 012 US-ROLLOUT-6 adoption version catalog, cross-borough MEMPHIS EPIC MEM-CAT-ROLLOUT ordre 6)
-_Prochaine session_ : 013 — RM-12-2 refonte README consommateur vs plugin selon article 0124
+_Prochaine session_ : 026 — RM-12 (readme-LLM / i18n) sur accord pilote (RM-12-2 refonte README consommateur vs plugin selon article 0124)
 
 '''
 == RÈGLES ABSOLUES (résumé)
@@ -167,3 +167,19 @@ suppression de `useJUnitPlatform()` et `jvmArgs("-XX:+EnableDynamicAgentLoading"
 redondants (`systemProperty` D5 conservé) ; `compileKotlin` + `validatePlugins`
 VERTS ; commit `fe4906c` ; aucun bump, aucune publication, surface consommateur non.
 Rapport `.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
+== Session 024 — CNV-21-4 rollout settings plugin `build.workspace` (2026-12-29)
+
+Conventions `0.0.57` + catalogue `ws` `0.0.268` ; `settings.gradle.kts`
+factorisé via `workspaceConventions` ; plugins `education.cccp.build.*` sans
+version ; garde `ReadmePluginPublicationTest` adaptée ; CI `52454272982` verte.
+Rapport `.agents/sessions/024-cnv-21-4-settings-plugin-rollout.adoc`.
+
+== Session 025 — CNV-21-4 adoption convention `quality` (2026-12-29)
+
+Convention gelée `education.cccp.build.quality` (conventions `0.0.57`) :
+`allWarningsAsErrors`, API explicite strict sur `compileKotlin`, validation ABI
+(`api/readme-plugin.api`), verrouillage des dépendances (`gradle.lockfile`,
+`settings-gradle.lockfile`). 9 fichiers main explicit-API (50 diagnostics) ;
+gates locales VERTS ; aucun bump/publication/tag ; surface consommateur non.
+Rapport `.agents/sessions/025-cnv-21-4-quality-adoption.adoc`.

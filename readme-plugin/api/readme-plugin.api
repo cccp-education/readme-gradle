@@ -1,0 +1,172 @@
+public final class readme/AdocSourceFile {
+	public static final field Companion Lreadme/AdocSourceFile$Companion;
+	public fun <init> (Ljava/io/File;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun copy (Ljava/io/File;)Lreadme/AdocSourceFile;
+	public static synthetic fun copy$default (Lreadme/AdocSourceFile;Ljava/io/File;ILjava/lang/Object;)Lreadme/AdocSourceFile;
+	public final fun effectiveLang (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun generatedFile ()Ljava/io/File;
+	public final fun generatedFileName ()Ljava/lang/String;
+	public final fun getBaseName ()Ljava/lang/String;
+	public final fun getFile ()Ljava/io/File;
+	public final fun getLang ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class readme/AdocSourceFile$Companion {
+	public final fun isSourceOfTruth (Ljava/io/File;)Z
+	public final fun scanDir (Ljava/io/File;)Ljava/util/List;
+}
+
+public abstract class readme/CommitGeneratedReadmeTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun commitAndPush ()V
+	public abstract fun getCommitMessage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getGitToken ()Lorg/gradle/api/provider/Property;
+	public abstract fun getGitUserEmail ()Lorg/gradle/api/provider/Property;
+	public abstract fun getGitUserName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRepoDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public final class readme/GitConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lreadme/GitConfig;
+	public static synthetic fun copy$default (Lreadme/GitConfig;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lreadme/GitConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommitMessage ()Ljava/lang/String;
+	public final fun getToken ()Ljava/lang/String;
+	public final fun getUserEmail ()Ljava/lang/String;
+	public final fun getUserName ()Ljava/lang/String;
+	public final fun getWatchedBranches ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun resolvedToken ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class readme/GitRemoteValidator {
+	public abstract fun validate (Lreadme/GitConfig;)Lreadme/GitValidationResult;
+}
+
+public final class readme/GitUtils {
+	public static final field INSTANCE Lreadme/GitUtils;
+	public final fun findGitRoot (Ljava/io/File;)Ljava/io/File;
+	public final fun findGitRootBounded (Ljava/io/File;I)Ljava/io/File;
+	public final fun resolveGitHubDir (Ljava/io/File;)Ljava/io/File;
+	public final fun resolveImgDir (Ljava/io/File;Ljava/lang/String;I)Ljava/io/File;
+	public static synthetic fun resolveImgDir$default (Lreadme/GitUtils;Ljava/io/File;Ljava/lang/String;IILjava/lang/Object;)Ljava/io/File;
+}
+
+public abstract class readme/GitValidationResult {
+}
+
+public final class readme/GitValidationResult$InsufficientPushRights : readme/GitValidationResult {
+	public static final field INSTANCE Lreadme/GitValidationResult$InsufficientPushRights;
+}
+
+public final class readme/GitValidationResult$RepositoryNotFound : readme/GitValidationResult {
+	public static final field INSTANCE Lreadme/GitValidationResult$RepositoryNotFound;
+}
+
+public final class readme/GitValidationResult$TokenPlaceholder : readme/GitValidationResult {
+	public static final field INSTANCE Lreadme/GitValidationResult$TokenPlaceholder;
+}
+
+public final class readme/GitValidationResult$Unreachable : readme/GitValidationResult {
+	public static final field INSTANCE Lreadme/GitValidationResult$Unreachable;
+}
+
+public final class readme/GitValidationResult$Valid : readme/GitValidationResult {
+	public static final field INSTANCE Lreadme/GitValidationResult$Valid;
+}
+
+public final class readme/JGitRemoteValidator : readme/GitRemoteValidator {
+	public fun <init> ()V
+	public fun validate (Lreadme/GitConfig;)Lreadme/GitValidationResult;
+}
+
+public final class readme/OutputConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lreadme/OutputConfig;
+	public static synthetic fun copy$default (Lreadme/OutputConfig;Ljava/lang/String;ILjava/lang/Object;)Lreadme/OutputConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getImgDir ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class readme/ProcessReadmeTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getBuildImgDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getDefaultLang ()Lorg/gradle/api/provider/Property;
+	public abstract fun getImgDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun process ()V
+}
+
+public final class readme/ReadmePlantUmlConfig {
+	public static final field CONFIG_FILE_NAME Ljava/lang/String;
+	public static final field Companion Lreadme/ReadmePlantUmlConfig$Companion;
+	public fun <init> ()V
+	public fun <init> (Lreadme/SourceConfig;Lreadme/OutputConfig;Lreadme/GitConfig;)V
+	public synthetic fun <init> (Lreadme/SourceConfig;Lreadme/OutputConfig;Lreadme/GitConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lreadme/SourceConfig;
+	public final fun component2 ()Lreadme/OutputConfig;
+	public final fun component3 ()Lreadme/GitConfig;
+	public final fun copy (Lreadme/SourceConfig;Lreadme/OutputConfig;Lreadme/GitConfig;)Lreadme/ReadmePlantUmlConfig;
+	public static synthetic fun copy$default (Lreadme/ReadmePlantUmlConfig;Lreadme/SourceConfig;Lreadme/OutputConfig;Lreadme/GitConfig;ILjava/lang/Object;)Lreadme/ReadmePlantUmlConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGit ()Lreadme/GitConfig;
+	public final fun getOutput ()Lreadme/OutputConfig;
+	public final fun getSource ()Lreadme/SourceConfig;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class readme/ReadmePlantUmlConfig$Companion {
+	public final fun load (Ljava/io/File;)Lreadme/ReadmePlantUmlConfig;
+}
+
+public final class readme/ReadmePlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public abstract class readme/ScaffoldTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lreadme/ScaffoldTask$Companion;
+	public fun <init> ()V
+	public abstract fun getProjectDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun scaffold ()V
+}
+
+public final class readme/ScaffoldTask$Companion {
+	public final fun getCONFIG_TEMPLATE ()Ljava/lang/String;
+}
+
+public final class readme/SourceConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lreadme/SourceConfig;
+	public static synthetic fun copy$default (Lreadme/SourceConfig;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lreadme/SourceConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefaultLang ()Ljava/lang/String;
+	public final fun getDir ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

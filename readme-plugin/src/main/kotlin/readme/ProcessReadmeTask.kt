@@ -15,19 +15,19 @@ import java.io.File
 import java.io.FileOutputStream
 
 @CacheableTask
-abstract class ProcessReadmeTask : DefaultTask() {
+public abstract class ProcessReadmeTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val imgDir: DirectoryProperty
+    public abstract val imgDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val buildImgDir: DirectoryProperty
+    public abstract val buildImgDir: DirectoryProperty
 
     @get:Input
-    abstract val defaultLang: Property<String>
+    public abstract val defaultLang: Property<String>
 
     // Matches any AsciiDoc block delimiter of 4+ identical chars: ----, ````, ......
     // Accepts both unquoted and quoted diagram names — quoted names may contain spaces:
@@ -50,7 +50,7 @@ abstract class ProcessReadmeTask : DefaultTask() {
         )
 
     @TaskAction
-    fun process() {
+    public fun process() {
         val root = sourceDir.get().asFile
         val sources = AdocSourceFile.scanDir(root)
 

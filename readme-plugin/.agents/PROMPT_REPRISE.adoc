@@ -1,7 +1,25 @@
 = PROMPT_REPRISE — readme-plugin
 :session: 025
 :date: 2026-12-29
-:etat: ✅ S-024 — CNV-21-4 : settings plugin `build.workspace` (conventions 0.0.57, catalogue 0.0.268) ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+:etat: ✅ S-025 — CNV-21-4 : adoption convention `quality` (explicit API, ABI, locking) ; gates locales VERTS ; aucune publication.
+
+== Session 025 — CNV-21-4 adoption convention `quality`
+
+* `id("education.cccp.build.quality")` ajouté dans `build.gradle.kts`
+  (conventions gelées `0.0.57` : `allWarningsAsErrors`, API explicite strict
+  sur `compileKotlin`, validation ABI, verrouillage des dépendances).
+* 9 fichiers `src/main/kotlin/readme/*.kt` : 50 diagnostics explicit-API
+  corrigés (visibilités `public`, types explicites `CONFIG_FILE_NAME` /
+  `CONFIG_TEMPLATE`), 3 `: Unit` retirés (ktlint).
+* `api/readme-plugin.api`, `gradle.lockfile` (321 lignes),
+  `settings-gradle.lockfile` générés.
+* Gates locales : `compileKotlin compileTestKotlin
+  compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi`, `verifyChannel`, `verifyNoDeprecatedBuildScripts`,
+  `verifyPluginCompatibility`, `verifyGradleWrapper` VERTS.
+* Aucun bump/publication/tag ; surface consommateur modifiée ? **non**.
+* Cadrage : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Rapport : `.agents/sessions/025-cnv-21-4-quality-adoption.adoc`.
 
 == Session 024 — CNV-21-4 rollout settings plugin `build.workspace`
 
@@ -11,48 +29,30 @@
   VERTS. Aucun bump/publication/tag ; surface consommateur **non**.
   Rapport `.agents/sessions/024-cnv-21-4-settings-plugin-rollout.adoc`.
 
-== Session 023 — CNV-21-2 rollout conventions 0.0.56 (commit `fe4906c`) ; `compileKotlin` + `validatePlugins` VERTS ; aucune publication.
-:epic_actif: aucun (publication/maintenance)
-:epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
+== État (S-017, 2026-11-30)
 
-== Etat (S-017, 2026-11-30)
+* Publication : **Maven Central + Gradle Plugin Portal** (canal par défaut
+  `central` ; JitPack implémentation conservée mais désactivée).
+* Build : settings plugin `education.cccp.build.workspace` `0.0.57`, catalogue
+  `ws` `0.0.268`, conventions `quality` adoptée.
+* EPIC actif : aucun (maintenance). Prochaine mission : RM-12 (readme-LLM /
+  i18n) sur accord pilote, ou maintenance/rollout au fil des conventions.
 
-* Publication : **Maven Central + Gradle Plugin Portal**. JitPack abandonne comme
-  cible (implementation conservee mais **desactivee**).
-* Build : defaut de resolution `central` ; conventions `0.0.20` (Gradle 9.9.1) ;
-  BOM platform `0.0.140`.
-* Detail : Publication readme-plugin 0.0.2.
+== Prochaine session — 026 : RM-12 (readme-LLM / i18n), sur accord pilote
+
+. **RM-12-2** — refonte README article 0124 (consommateur / plugin).
+. **RM-12-3** — infra LLM `readme.llm` (port `fun interface` + adapter
+   `ChatModel` + `LlmBuildService` de codebase N1).
+. **RM-12-4** — domaine `readme.i18n` + `ReadmeTranslationServiceAdapter`
+   (pattern bakery `TranslationService` N0).
+. **RM-12-5** — tâche `translateReadme` + dogfooding 20 fichiers.
+. **RM-12-6** — Cucumber BDD `readme_i18n.feature`.
 
 == Rappels
 
-* Local = Build, Tests = CI (aucune suite lancee en local).
-* Rapport de session : `.agents/sessions/017-canal-dual-*.adoc`.
-* Gouvernance transverse : `AGENTS.adoc` (Publication canal dual, 2026-11-30).
-
-== Session 018 — Adoption convention (clôture)
-
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `readme-gradle/readme-plugin/.agents/sessions/018-conventions-adoption.adoc`.
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
-
-== Cloture session — catalogue 0.0.249 (2026-12-18)
-* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `f0a49b3`), CI verte. Surface consommateur modifiee ? oui (build pin).
-* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
-
-== Clôture S-021 — Re-pin catalogue 0.0.250
-
-Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
-Rapport : `.agents/sessions/021-catalog-0.0.250.adoc`.
-
-== Clôture S-023 — CNV-21-2 rollout conventions 0.0.56
-
-* Pins `education.cccp.build.{gradle-plugin,publishing,lint}` `0.0.32 → 0.0.56`.
-* Suppression des défauts de test redondants : `useJUnitPlatform()` et
-  `jvmArgs("-XX:+EnableDynamicAgentLoading")` ; `systemProperty`
-  `readme.publishedCatalog.version` conservé (garde D5).
-* `compileKotlin` + `validatePlugins` VERTS ; commit `fe4906c`.
-* Zéro bump, zéro publication, zéro tag ; surface consommateur modifiée ? non.
-* Rapport : `.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+* Local = Build, Tests = CI (aucune suite lancée en local).
+* English only code/tests ; gouvernance en français ; zéro secret ; zéro Python.
+* Pattern post-SLD-8 : consommer `LlmBuildService` de codebase N1, ne pas
+  dupliquer `LlmProviderChatModelAdapter`.
+* Clôture : rapport session + PROMPT_REPRISE + INDEX + SESSIONS_HISTORY +
+  TEST_COVERAGE_ANALYSIS + archive + BACKLOG + ligne surface consommateur.

@@ -1,0 +1,47 @@
+= Session 025 — CNV-21-4 adoption de la convention `quality`
+:session: 025
+:date: 2026-12-29
+:type: rollout conventions 0.0.57 — qualité (explicit API, ABI, locking)
+
+== Livré
+
+* `id("education.cccp.build.quality")` ajouté dans `readme-plugin/build.gradle.kts`
+  (conventions gelées `0.0.57` : `allWarningsAsErrors`, `-Xexplicit-api=strict`
+  sur `compileKotlin`, validation ABI, verrouillage des dépendances).
+* API publique du `main` rendue explicite dans les 9 fichiers
+  `src/main/kotlin/readme/*.kt` : 50 diagnostics explicit-API corrigés
+  (visibilités `public` sur classes/objets/interfaces/propriétés/fonctions,
+  types explicites sur `ReadmePlantUmlConfig.CONFIG_FILE_NAME` et
+  `ScaffoldTask.CONFIG_TEMPLATE` ; `isSourceOfTruth` également rendu `public`,
+  `: Unit` retirés après ktlint `Unnecessary "Unit" return type`).
+* Aucun warning Kotlin (main / test / functionalTest) avec
+  `allWarningsAsErrors = true` — aucune correction de warning requise côté
+  tests.
+* Dump ABI généré : `readme-plugin/api/readme-plugin.api`.
+* Lockfiles générés : `readme-plugin/gradle.lockfile` (321 lignes, configurations
+  compile/runtime/test/functionalTest/outils ktlint & detekt) et
+  `readme-plugin/settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
+* `ReadmePluginPublicationTest` inchangé et toujours conforme (version dérivée
+  du catalogue `ws`, settings plugin `build.workspace`).
+
+== Vérifications locales (Local = Build, Tests = CI)
+
+* `compileKotlin compileTestKotlin compileFunctionalTestKotlin` : VERT.
+* `ktlintCheck` : VERT.
+* `validatePlugins` : VERT.
+* `checkKotlinAbi` : VERT.
+* `verifyChannel`, `verifyNoDeprecatedBuildScripts`, `verifyPluginCompatibility`,
+  `verifyGradleWrapper` : VERTS. Aucune tâche `verifyPublishedPin` configurée
+  dans ce build.
+* Aucune suite de tests lancée en local. Zéro secret, zéro Python.
+* Aucun bump de version, aucune publication, aucun tag.
+
+== Garde / surface
+
+* Garde `ReadmePluginPublicationTest` non modifiée (aucun impact).
+* Surface consommateur modifiée ? **non** (convention de build interne ; API
+  publique rendue explicite à l'identique).
+
+== Preuve CI
+
+* En attente du run manuel `ci.yml` (dispatché après push).

@@ -27,3 +27,16 @@
 == Session 024 — CNV-21-4 rollout settings plugin build.workspace
 
 * Settings plugin 0.0.57 + catalogue 0.268.
+
+== Session 025 — 2026-12-29 — CNV-21-4 adoption convention `quality`
+
+=== Fait
+* `id("education.cccp.build.quality")` (conventions `0.0.57`) : warnings-as-errors,
+  explicit API strict, ABI, locking.
+* 9 fichiers `src/main/kotlin/readme/*.kt` explicit-API (50 diagnostics) ;
+  `api/readme-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile`.
+* Gates locales VERTS ; aucun bump/publication/tag ; surface consommateur non.
+
+=== Prochaine session
+* RM-12 (readme-LLM / i18n) sur accord pilote, ou maintenance au fil des
+  conventions.

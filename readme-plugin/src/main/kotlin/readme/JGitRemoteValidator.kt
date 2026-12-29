@@ -21,7 +21,7 @@ import java.io.File
  * (`GitValidationResult`) that is mapped once, and the origin lookup is captured
  * the same way. The public sealed boundary is unchanged.
  */
-class JGitRemoteValidator : GitRemoteValidator {
+public class JGitRemoteValidator : GitRemoteValidator {
     override fun validate(config: GitConfig): GitValidationResult {
         if (config.token.isBlank() || config.token == "<YOUR_GITHUB_PAT>") {
             return GitValidationResult.TokenPlaceholder

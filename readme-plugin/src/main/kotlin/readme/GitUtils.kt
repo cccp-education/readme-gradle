@@ -7,13 +7,13 @@ import java.io.File
  * Used by JGitRemoteValidator and ReadmePlugin to locate the git root
  * without duplicating the directory walk logic.
  */
-object GitUtils {
+public object GitUtils {
     /**
      * Walks up the filesystem from [startDir] to find the directory
      * containing the .git folder.
      * Returns null if no .git directory is found in the hierarchy.
      */
-    fun findGitRoot(startDir: File): File? {
+    public fun findGitRoot(startDir: File): File? {
         var dir = startDir.canonicalFile
         while (dir.parentFile != null) {
             if (File(dir, ".git").exists()) return dir
@@ -28,7 +28,7 @@ object GitUtils {
      * Falls back to [projectDir] if no git root is found —
      * safe for projects not yet under git.
      */
-    fun resolveGitHubDir(projectDir: File): File {
+    public fun resolveGitHubDir(projectDir: File): File {
         val gitRoot = findGitRoot(projectDir) ?: projectDir
         return File(gitRoot, ".github")
     }
@@ -48,7 +48,7 @@ object GitUtils {
      *
      * Falls back to [projectDir] if no .git is found within [maxLevels].
      */
-    fun resolveImgDir(
+    public fun resolveImgDir(
         projectDir: File,
         imgDirConfig: String,
         maxLevels: Int = 3,
@@ -64,7 +64,7 @@ object GitUtils {
      * stopping after [maxLevels] levels above [startDir].
      * Returns null if no .git is found within the bounded range.
      */
-    fun findGitRootBounded(
+    public fun findGitRootBounded(
         startDir: File,
         maxLevels: Int,
     ): File? {

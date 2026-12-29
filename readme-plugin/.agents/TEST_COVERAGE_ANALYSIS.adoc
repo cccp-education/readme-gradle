@@ -46,3 +46,10 @@ Aucune suite lancée (Local = Build, Tests = CI).
 == Session 024 — CNV-21-4 rollout settings plugin build.workspace
 
 * Aucun test modifié.
+
+== Session 025 — CNV-21-4 adoption convention quality
+
+* Aucun test modifié.
+* `compileTestKotlin` et `compileFunctionalTestKotlin` VERTS sous
+  `allWarningsAsErrors = true` (zéro warning).
+* Aucune suite lancée en local (Local = Build, Tests = CI) ; preuve = CI.

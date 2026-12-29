@@ -3,7 +3,7 @@ package readme
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
-class ReadmePlugin : Plugin<Project> {
+public class ReadmePlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val config = ReadmePlantUmlConfig.load(project.projectDir)
 

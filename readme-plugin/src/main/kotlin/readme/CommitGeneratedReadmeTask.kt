@@ -15,28 +15,28 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.UntrackedTask
 
 @UntrackedTask(because = "Opération Git — toujours exécutée en CI")
-abstract class CommitGeneratedReadmeTask : DefaultTask() {
+public abstract class CommitGeneratedReadmeTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val repoDir: DirectoryProperty
+    public abstract val repoDir: DirectoryProperty
 
     @get:Input
-    abstract val gitUserName: Property<String>
+    public abstract val gitUserName: Property<String>
 
     @get:Input
-    abstract val gitUserEmail: Property<String>
+    public abstract val gitUserEmail: Property<String>
 
     @get:Input
-    abstract val commitMessage: Property<String>
+    public abstract val commitMessage: Property<String>
 
     // @Internal instead of @Input — token resolution is deferred to task execution time.
     // This prevents Gradle from calling resolvedToken() during property validation,
     // which would fail for placeholder tokens even in mock mode where the token is never used.
     @get:Internal
-    abstract val gitToken: Property<String>
+    public abstract val gitToken: Property<String>
 
     @TaskAction
-    fun commitAndPush() {
+    public fun commitAndPush() {
         val root = repoDir.get().asFile
 
         // Guard: mock mode — commit locally without push or token resolution.
