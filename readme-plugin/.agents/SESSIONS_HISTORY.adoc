@@ -1,5 +1,15 @@
 = Sessions History — Readme Plugin
 
+== Session 023 — 2026-12-29
+
+Titre:: CNV-21-2 — Rollout conventions 0.0.56
+Pins `education.cccp.build.{gradle-plugin,publishing,lint}` `0.0.32 → 0.0.56` ;
+suppression des défauts de test redondants (`useJUnitPlatform()` +
+`jvmArgs("-XX:+EnableDynamicAgentLoading")`, `systemProperty` D5 conservé) ;
+`compileKotlin` + `validatePlugins` VERTS ; commit `fe4906c` ; aucun bump,
+aucune publication, surface consommateur non. Rapport
+`.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
 == Session 021 — 2026-12-18
 
 Titre:: Re-pin catalogue 0.0.250

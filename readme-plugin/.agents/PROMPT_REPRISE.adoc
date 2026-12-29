@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — readme-plugin
-:session: 023
-:date: 2026-12-19
-:etat: ✅ S-022 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
+:session: 024
+:date: 2026-12-29
+:etat: ✅ S-023 — CNV-21-2 rollout conventions 0.0.56 (commit `fe4906c`) ; `compileKotlin` + `validatePlugins` VERTS ; aucune publication.
 :epic_actif: aucun (publication/maintenance)
 :epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
 
@@ -36,3 +36,13 @@ Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante su
 
 Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
 Rapport : `.agents/sessions/021-catalog-0.0.250.adoc`.
+
+== Clôture S-023 — CNV-21-2 rollout conventions 0.0.56
+
+* Pins `education.cccp.build.{gradle-plugin,publishing,lint}` `0.0.32 → 0.0.56`.
+* Suppression des défauts de test redondants : `useJUnitPlatform()` et
+  `jvmArgs("-XX:+EnableDynamicAgentLoading")` ; `systemProperty`
+  `readme.publishedCatalog.version` conservé (garde D5).
+* `compileKotlin` + `validatePlugins` VERTS ; commit `fe4906c`.
+* Zéro bump, zéro publication, zéro tag ; surface consommateur modifiée ? non.
+* Rapport : `.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.

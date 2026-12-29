@@ -1,0 +1,31 @@
+= Session 023 — CNV-21-2 — Rollout conventions 0.0.56
+
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (gouvernance seule, aucune publication)
+
+== Mission
+
+Clôturer le rollout déjà poussé `fe4906c` : adoption des conventions
+`education.cccp.build.*` en version `0.0.56` et suppression des défauts de
+test redondants fournis par la convention.
+
+== Livré
+
+* 3 pins `education.cccp.build.gradle-plugin` / `.publishing` / `.lint`
+  `0.0.32 → 0.0.56`.
+* Suppression de la configuration de test redondante dans
+  `tasks.withType<Test>` : `useJUnitPlatform()` et
+  `jvmArgs("-XX:+EnableDynamicAgentLoading")`.
+* `systemProperty("readme.publishedCatalog.version", …)` **conservé**
+  (garde d'hygiène de publication D5).
+* `compileKotlin` et `validatePlugins` VERTS.
+* Commit `fe4906c` (`refactor(readme): adopt conventions 0.0.56 and drop
+  redundant test defaults (CNV-21, S-097)`).
+* Aucun bump de version, aucune publication, aucun tag.
+* Surface consommateur modifiée ? **non**.
+
+== Notes
+
+* Clôture gouvernance uniquement : aucun code modifié en session, aucun test
+  lancé (Local = Build, Tests = CI).
+* Rapport racine : `readme-plugin/.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.

@@ -217,3 +217,13 @@ graphify-gradle nourrit le contexte augmenté). Voir `CADRAGE_EPIC_RM_I18N.adoc`
 
 Release stable v1.0.0 sur Gradle Plugin Portal après stabilisation
 post-RM-12 (infra LLM + auto-traduction i18n opérationnelle).
+
+'''
+== ✅ Maintenance — CNV-21-2 rollout conventions 0.0.56 (S-023)
+
+Pins `education.cccp.build.{gradle-plugin,publishing,lint}` `0.0.32 → 0.0.56` ;
+défauts de test redondants (`useJUnitPlatform()`,
+`jvmArgs("-XX:+EnableDynamicAgentLoading")`) supprimés, `systemProperty` D5
+conservé ; `compileKotlin` + `validatePlugins` VERTS ; commit `fe4906c`.
+Aucun bump, aucune publication, surface consommateur non. Rapport
+`readme-plugin/.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.

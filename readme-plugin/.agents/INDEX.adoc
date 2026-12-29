@@ -1,4 +1,6 @@
 = INDEX — Chiraq (readme-plugin)
+_Derniere mise a jour_ : 2026-12-29 — Session 023 — CNV-21-2 rollout conventions `0.0.56` (pins `0.0.32 → 0.0.56`, défauts de test redondants supprimés, `systemProperty` D5 conservé) ; `compileKotlin` + `validatePlugins` VERTS ; commit `fe4906c`. Rapport `.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`._
+
 _Derniere mise a jour_ : 2026-12-19 — Session 022 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/022-catalog-0.0.251.adoc`._
 
 :toc:
@@ -156,3 +158,11 @@ Central/Portal retirés. Zéro code. Rapport
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
 
 _session terminee_ : 018 — Adoption convention CNV-19 (pins `0.0.25`, config manuelle supprimée). Rapport `readme-gradle/readme-plugin/.agents/sessions/018-conventions-adoption.adoc`.
+
+== Session 023 — CNV-21-2 rollout conventions 0.0.56 (2026-12-29)
+
+Pins `education.cccp.build.{gradle-plugin,publishing,lint}` `0.0.32 → 0.0.56` ;
+suppression de `useJUnitPlatform()` et `jvmArgs("-XX:+EnableDynamicAgentLoading")`
+redondants (`systemProperty` D5 conservé) ; `compileKotlin` + `validatePlugins`
+VERTS ; commit `fe4906c` ; aucun bump, aucune publication, surface consommateur non.
+Rapport `.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.

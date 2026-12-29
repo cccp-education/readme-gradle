@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Chiraq (readme-plugin) — Session 016
-:session: 021
-:date: 2026-11-15
-:etat: ✅ GBL-014-5 / GBL-014-4 / GBL-013-10 livrés, CI verte ; suite = RM-12 sur demande pilote.
+:session: 023
+:date: 2026-12-29
+:etat: ✅ S-023 — CNV-21-2 rollout conventions 0.0.56 (commit `fe4906c`) ; aucune publication.
 
 == Session 016 terminée — canal dual + shim + Node LTS
 
@@ -63,3 +63,11 @@ US-2→6 À FAIRE. Dette RM-1/5/6/8/9/10 À FAIRE (post RM-12-2).
 
 Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
 Rapport : `.agents/sessions/021-catalog-0.0.250.adoc`.
+
+== Clôture S-023 — CNV-21-2 rollout conventions 0.0.56
+
+Pins `education.cccp.build.*` `0.0.32 → 0.0.56` ; `useJUnitPlatform()` et
+`jvmArgs("-XX:+EnableDynamicAgentLoading")` redondants supprimés (le
+`systemProperty` D5 est conservé) ; `compileKotlin` + `validatePlugins` VERTS ;
+commit `fe4906c` ; aucun bump, aucune publication ; surface consommateur non.
+Rapport : `.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.
