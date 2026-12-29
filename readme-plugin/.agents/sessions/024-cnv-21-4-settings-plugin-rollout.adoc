@@ -23,3 +23,8 @@
   sur le settings plugin (`workspaceConventions` : `catalogVersion` +
   `jitpackCatalogVersion`), la projection centrale/JitPack vivant dans
   `conventions`. CI `ci.yml` relancée.
+
+== Preuve CI
+
+* `gh workflow run ci.yml --repo cccp-education/readme-gradle` → run `52454272982`
+  **verte** (commit `b0da934`, après adaptation du garde settings).
