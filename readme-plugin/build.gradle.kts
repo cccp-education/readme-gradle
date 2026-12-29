@@ -12,9 +12,9 @@ buildscript {
 }
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.56"
-    id("education.cccp.build.publishing") version "0.0.56"
-    id("education.cccp.build.lint") version "0.0.56"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.lint")
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
 }

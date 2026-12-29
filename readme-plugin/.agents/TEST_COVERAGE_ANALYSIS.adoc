@@ -42,3 +42,7 @@ Inchangé — aucun test modifié. Suppression de `useJUnitPlatform()` et
 convention `0.0.56`) ; le `systemProperty` `readme.publishedCatalog.version`
 (D5) est conservé. Gates locales : `compileKotlin` + `validatePlugins` VERTS.
 Aucune suite lancée (Local = Build, Tests = CI).
+
+== Session 024 — CNV-21-4 rollout settings plugin build.workspace
+
+* Aucun test modifié.
