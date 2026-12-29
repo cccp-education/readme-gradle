@@ -44,4 +44,6 @@
 
 == Preuve CI
 
-* En attente du run manuel `ci.yml` (dispatché après push).
+* `gh workflow run ci.yml --repo cccp-education/readme-gradle` → run
+  `52467828528` **VERT** (commit `e25c830`, job `Build & check` 3m8s,
+  `ci/run.sh test` = `clean check` dans `readme-plugin`).
