@@ -12,9 +12,9 @@ buildscript {
 }
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.56"
+    id("education.cccp.build.publishing") version "0.0.56"
+    id("education.cccp.build.lint") version "0.0.56"
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
 }
@@ -61,8 +61,6 @@ dependencies {
 
 // ── Test logging ─────────────────────────────────────────────────────────────
 tasks.withType<Test> {
-    useJUnitPlatform()
-    jvmArgs("-XX:+EnableDynamicAgentLoading")
     // Publication hygiene (D5) — the *published* catalog version is injected by
     // Gradle instead of read from the sibling worktree (racy across sessions and
     // absent in CI, which clones only this repository). Patron graphify D5-RACE
