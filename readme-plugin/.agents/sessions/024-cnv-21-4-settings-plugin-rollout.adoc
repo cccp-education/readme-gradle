@@ -16,3 +16,10 @@
 * `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
   VERTS. Aucun test local, zéro secret.
 * Aucun bump/publication/tag. Surface consommateur : **non**.
+
+== Garde adaptée
+
+* `ReadmePluginPublicationTest > settings pins the workspace catalog` alignée
+  sur le settings plugin (`workspaceConventions` : `catalogVersion` +
+  `jitpackCatalogVersion`), la projection centrale/JitPack vivant dans
+  `conventions`. CI `ci.yml` relancée.
