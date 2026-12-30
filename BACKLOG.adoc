@@ -243,3 +243,9 @@ défauts de test redondants (`useJUnitPlatform()`,
 conservé ; `compileKotlin` + `validatePlugins` VERTS ; commit `fe4906c`.
 Aucun bump, aucune publication, surface consommateur non. Rapport
 `readme-plugin/.agents/sessions/023-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+== ✅ CNV-25 — Central Portal / nmcp centralized via settings plugin `build.workspace` 0.0.61 (TERMINÉ S-026, 2026-12-30)
+
+* `readme-plugin/settings.gradle.kts` : retrait `id("com.gradleup.nmcp.settings").version("1.5.0")`, `globalProps`, `nmcpSettings { ... }` ; settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (catalogue `0.0.268`).
+* Lock : `workspace-bom:0.0.278` injecté sur `testCompileClasspath`/`testRuntimeClasspath`.
+* Gates locales + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/026-nmcp-centralized-rollout.adoc`.

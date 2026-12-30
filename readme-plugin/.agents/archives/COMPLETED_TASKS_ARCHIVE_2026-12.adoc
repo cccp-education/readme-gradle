@@ -40,3 +40,15 @@
 === Prochaine session
 * RM-12 (readme-LLM / i18n) sur accord pilote, ou maintenance au fil des
   conventions.
+
+== Session 026 — 2026-12-30 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.61
+
+=== Fait
+* Settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `nmcp.settings` local + `globalProps` + `nmcpSettings` retirés ;
+  `workspaceConventions` inchangé.
+* Lock : `workspace-bom:0.0.278` (test classpath), alignements associés (jackson 2.22.4, commons-io 2.22.0).
+* Gates locales + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur non.
+
+=== Prochaine session
+* RM-12 (readme-LLM / i18n) sur accord pilote, ou maintenance au fil des conventions.
