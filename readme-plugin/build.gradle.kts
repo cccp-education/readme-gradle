@@ -1,3 +1,4 @@
+import build.workspace.WorkspaceCatalogCoordinates
 
 buildscript {
     repositories {
@@ -34,7 +35,17 @@ publishingConventions {
         "Replaces diagram blocks with PNG images committed back to the repository via GitHub Actions and JGit."
 }
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
+
 dependencies {
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
+
     implementation(kotlin("stdlib-jdk8"))
     implementation(gradleApi())
     implementation(gradleKotlinDsl())

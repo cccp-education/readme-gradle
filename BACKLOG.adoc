@@ -249,3 +249,9 @@ Aucun bump, aucune publication, surface consommateur non. Rapport
 * Lock : `workspace-bom:0.0.278` injecté sur `testCompileClasspath`/`testRuntimeClasspath`.
 * Gates locales + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur **non**.
 * Rapport `.agents/sessions/026-nmcp-centralized-rollout.adoc`.
+
+== PINS-BOM-5 (S-027, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
