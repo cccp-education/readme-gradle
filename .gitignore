@@ -2,6 +2,9 @@ readme.yml
 # Ignore Gradle project-specific cache directory
 .gradle
 
+# CNV-HYG-3 — transient CI conventions source checkout
+.deps
+
 # Ignore Gradle build output directory
 build
 
