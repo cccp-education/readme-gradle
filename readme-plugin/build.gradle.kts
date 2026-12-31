@@ -44,6 +44,13 @@ version =
 
 publishingConventions {
     publicationType = "PLUGIN"
+    // CNV-20.7 — published-pin guard from conventions; the expected version is
+    // injected from the published workspace catalogue.
+    publishedPinArtifact = "readme-plugin"
+    publishedPinExpectedVersion =
+        ws.versions.readme.plugin
+            .get()
+    publishedPinPluginId = "education.cccp.readme"
     pomName = "README helper Plugin"
     pomDescription =
         "Generates GitHub-compatible README.adoc files from README_truth.adoc source files. " +
